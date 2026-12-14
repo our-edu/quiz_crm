@@ -124,7 +124,7 @@
    "label": "Marks To Cut"
   },
   {
-   "default": "0",
+   "default": "1",
    "description": "Allow Open Ended questions alongside other question types, and grade them automatically: an answered open ended question gets its full marks, an unanswered one gets zero.",
    "fieldname": "full_mark_open_ended",
    "fieldtype": "Check",
@@ -139,8 +139,8 @@
    "link_fieldname": "quiz"
   }
  ],
- "modified": "2026-12-14 12:00:00.000000",
- "modified_by": "sayali@frappe.io",
+ "modified": "2026-12-14 13:00:00.000000",
+ "modified_by": "Administrator",
  "module": "Quiz CRM",
  "name": "Quiz",
  "owner": "Administrator",

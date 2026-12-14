@@ -73,7 +73,7 @@
   "docstatus": 0,
   "doctype": "Custom Field",
   "dt": "CRM Lead",
-  "fetch_from": null,
+  "fetch_from": "custom_account_type.default_evaluation_template",
   "fetch_if_empty": 0,
   "fieldname": "custom_evaluation_template",
   "fieldtype": "Link",
