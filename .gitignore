@@ -1,17 +1,29 @@
-.DS_Store
-*.pyc
-*.egg-info
-*.swp
-tags
-quiz_crm/docs/current
-quiz_crm/public/dist
-_pycache_/
+# Python
+__pycache__/
 *.py[cod]
 *$py.class
-node_modules
+*.egg-info/
+
+# Assets built by `bench build`
+quiz_crm/public/dist/
+
+# Frontend
+node_modules/
 package-lock.json
+*.log
+frappe-ui
+# The built frontend is committed, so this only hides new build files: add them with `git add -f`.
 quiz_crm/public/frontend
 quiz_crm/www/quiz_crm.html
 quiz_crm/www/_quiz_crm.html
-frappe-ui
+
+# Editors and OS
+.DS_Store
+.vscode/
+.idea/
+*.swp
+tags
+
+# Other
+quiz_crm/docs/current
 frappe-semgrep-rules
