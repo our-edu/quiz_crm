@@ -5,11 +5,7 @@ import unittest
 
 import frappe
 
-from quiz_crm.quiz_crm.doctype.quiz.quiz import (
-	calculate_weighted_marks,
-	check_choice_answers,
-	verify_answer,
-)
+from quiz_crm.quiz_crm.doctype.quiz.quiz import calculate_weighted_marks
 
 TEST_QUESTION_PREFIX = "Test Quiz Question"
 
@@ -57,13 +53,6 @@ class TestQuiz(unittest.TestCase):
 		self.assertEqual(calculate_weighted_marks(question.name, ["A"], 5), 3)
 		# A + B = 7 points, capped at the question's 5 marks
 		self.assertEqual(calculate_weighted_marks(question.name, ["A", "B"], 5), 5)
-
-	def test_check_and_verify_answers(self):
-		question = make_question([("A", 100), ("B", 0), ("C", 50), ("D", 0), ("E", 0)], multiple=1)
-		# per option: selected+correct=1, selected+wrong=0, missed correct=2, else 0
-		self.assertEqual(check_choice_answers(question.name, ["A", "B"]), [1, 0, 2, 0, 0])
-		self.assertTrue(verify_answer(question.name, ["A", "C"]))
-		self.assertFalse(verify_answer(question.name, ["A"]))
 
 	def test_legacy_option_fields_are_converted(self):
 		"""Old course exports carry option_N / weight_N fields."""

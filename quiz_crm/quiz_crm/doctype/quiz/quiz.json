@@ -23,11 +23,7 @@
   "marks_to_cut",
   "full_mark_open_ended",
   "section_break_sbjx",
-  "questions",
-  "section_break_3",
-  "lesson",
-  "column_break_5",
-  "course"
+  "questions"
  ],
  "fields": [
   {
@@ -44,33 +40,10 @@
    "options": "Quiz Question"
   },
   {
-   "fieldname": "lesson",
-   "fieldtype": "Link",
-   "label": "Lesson",
-   "options": "Course Lesson",
-   "read_only": 1
-  },
-  {
    "default": "0",
    "fieldname": "max_attempts",
    "fieldtype": "Int",
    "label": "Max Attempts"
-  },
-  {
-   "fetch_from": "lesson.course",
-   "fieldname": "course",
-   "fieldtype": "Link",
-   "label": "Course",
-   "options": "Course",
-   "read_only": 1
-  },
-  {
-   "fieldname": "column_break_5",
-   "fieldtype": "Column Break"
-  },
-  {
-   "fieldname": "section_break_3",
-   "fieldtype": "Section Break"
   },
   {
    "default": "1",
@@ -166,7 +139,7 @@
    "link_fieldname": "quiz"
   }
  ],
- "modified": "2026-11-26 13:00:00.000000",
+ "modified": "2026-12-14 12:00:00.000000",
  "modified_by": "sayali@frappe.io",
  "module": "Quiz CRM",
  "name": "Quiz",
