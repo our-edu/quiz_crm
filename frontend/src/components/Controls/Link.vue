@@ -86,7 +86,6 @@ import { watchDebounced } from '@vueuse/core'
 import { createResource, Button, FormControl } from 'frappe-ui'
 import { Plus, ArrowLeft } from 'lucide-vue-next'
 import { useAttrs, computed, ref } from 'vue'
-import { useSettings } from '@/stores/settings'
 
 const props = defineProps({
 	doctype: {
@@ -137,7 +136,6 @@ const value = computed({
 
 const autocomplete = ref(null)
 const text = ref('')
-const settingsStore = useSettings()
 
 function handleCreate(close) {
 	if (props.inlineCreate) {
@@ -174,16 +172,6 @@ watchDebounced(
 	() => props.doctype,
 	() => reload(''),
 	{ debounce: 300, immediate: true }
-)
-
-watchDebounced(
-	() => settingsStore.isSettingsOpen,
-	(isOpen, wasOpen) => {
-		if (wasOpen && !isOpen) {
-			reload('')
-		}
-	},
-	{ debounce: 200 }
 )
 
 const options = createResource({

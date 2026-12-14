@@ -13,7 +13,6 @@ from frappe.utils import cint, comma_and, cstr, flt, strip_html
 from frappe.utils.file_manager import safe_b64decode
 from fuzzywuzzy import fuzz
 
-from quiz_crm.quiz_crm.doctype.course_lesson.course_lesson import save_progress
 from quiz_crm.quiz_crm.utils import (
 	generate_slug,
 )
@@ -124,8 +123,6 @@ def submit_quiz(quiz: str, results: str):
 			"name",
 			"total_marks",
 			"passing_percentage",
-			"lesson",
-			"course",
 			"enable_negative_marking",
 			"marks_to_cut",
 			"full_mark_open_ended",
@@ -141,7 +138,6 @@ def submit_quiz(quiz: str, results: str):
 	score_out_of = quiz_details.total_marks
 	percentage = (score / score_out_of) * 100 if score_out_of else 0
 	submission = create_submission(quiz, results, score_out_of, quiz_details.passing_percentage)
-	save_progress_after_quiz(quiz_details, percentage)
 
 	return {
 		"score": score,
@@ -288,15 +284,6 @@ def create_submission(quiz: str, results: list, score_out_of: int, passing_perce
 	)
 	submission.save(ignore_permissions=True)
 	return submission
-
-
-def save_progress_after_quiz(quiz_details: dict, percentage: float):
-	if not quiz_details.lesson or not quiz_details.course:
-		return
-
-	if quiz_details.passing_percentage and percentage < quiz_details.passing_percentage:
-		return
-	save_progress(quiz_details.lesson, quiz_details.course)
 
 
 @frappe.whitelist()

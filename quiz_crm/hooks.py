@@ -21,16 +21,11 @@ def get_quiz_path():
 add_to_apps_screen = [
 	{
 		"name": "quiz_crm",
-		"logo": "/assets/quiz_crm/images/quiz_crm.png",
+		"logo": "/assets/quiz_crm/frontend/favicon.png",
 		"title": "Quiz CRM",
 		"route": f"/{get_quiz_path()}",
 	}
 ]
-
-# Includes in <head>
-# ------------------
-
-web_include_css = "quiz_crm.bundle.css"
 
 # Website Route Rules
 # --------------------
@@ -40,10 +35,6 @@ website_route_rules = [
 	{"from_route": f"/{get_quiz_path()}", "to_route": "_quiz_crm"},
 	{"from_route": "/lms/<path:app_path>", "to_route": "_quiz_crm"},
 	{"from_route": "/lms", "to_route": "_quiz_crm"},
-	{
-		"from_route": "/courses/<course_name>/<certificate_id>",
-		"to_route": "certificate",
-	},
 ]
 
 website_redirects = [

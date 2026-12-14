@@ -55,13 +55,7 @@ export default defineConfig(async ({ mode }) => {
 			},
 		},
 		optimizeDeps: {
-			include: [
-				'feather-icons',
-				'tailwind.config.js',
-				'interactjs',
-				'highlight.js',
-				'plyr',
-			],
+			include: ['feather-icons', 'tailwind.config.js'],
 			exclude: mode === 'production' ? [] : ['frappe-ui'],
 		},
 	}

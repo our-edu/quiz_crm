@@ -11,13 +11,7 @@ export const usersStore = defineStore('quiz-users', () => {
 		},
 	})
 
-	const allUsers = createResource({
-		url: 'quiz_crm.quiz_crm.api.get_all_users',
-		cache: ['allUsers'],
-	})
-
 	return {
 		userResource,
-		allUsers,
 	}
 })

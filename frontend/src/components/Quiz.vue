@@ -413,7 +413,6 @@
 import {
 	Badge,
 	Button,
-	call,
 	Checkbox,
 	createResource,
 	Dialog,
@@ -810,7 +809,6 @@ const createSubmission = () => {
 		{},
 		{
 			onSuccess(data) {
-				markLessonProgress()
 				if (quiz.data && quiz.data.max_attempts) attempts.reload()
 				if (quiz.data.duration) clearInterval(timerInterval)
 			},
@@ -847,22 +845,6 @@ const getInstructions = (question) => {
 		if (question.multiple) return __('Choose all answers that apply')
 		else return __('Choose one answer')
 	else return __('Type your answer')
-}
-
-const markLessonProgress = () => {
-	let pathname = window.location.pathname.split('/')
-	if (!pathname.includes('courses'))
-		pathname = window.parent.location.pathname.split('/')
-	if (pathname[2] != 'courses') return
-	let lessonIndex = pathname.pop().split('-')
-
-	if (lessonIndex.length == 2) {
-		call('quiz_crm.quiz_crm.api.mark_lesson_progress', {
-			course: pathname[3],
-			chapter_number: lessonIndex[0],
-			lesson_number: lessonIndex[1],
-		})
-	}
 }
 
 const handleSubmitClick = () => {

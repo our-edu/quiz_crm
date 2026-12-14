@@ -24,9 +24,8 @@ app.provide('$dayjs', dayjs)
 app.provide('$socket', initSocket())
 app.mount('#app')
 
-const { userResource, allUsers } = usersStore()
+const { userResource } = usersStore()
 app.provide('$user', userResource)
-app.provide('$allUsers', allUsers)
 
 watch(userResource, () => {
 	if (userResource.data) {
