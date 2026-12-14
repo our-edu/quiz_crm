@@ -6,9 +6,7 @@ description = "Quiz and Question management for CRM"
 authors = [
     { name = "OurEdu", email = "dev@ouredu.com" }
 ]
-dependencies = [
-    "fuzzywuzzy>=0.18.0",
-]
+dependencies = []
 
 [build-system]
 requires = ["setuptools>=61.0"]

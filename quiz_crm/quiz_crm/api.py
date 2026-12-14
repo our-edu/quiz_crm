@@ -1,14 +1,9 @@
-"""Whitelisted endpoints of the quiz (lead evaluation) app.
-
-CRM lead evaluation: get_evaluation_data, save_evaluation.
-Quiz SPA boot and helpers: get_user_info, get_translations, get_branding, delete_documents.
-"""
+"""Lead evaluation endpoints, called from the CRM lead page's Evaluation tab."""
 
 import json
 
 import frappe
 from frappe import _
-from frappe.translate import get_all_translations
 from frappe.utils import cint, flt
 
 
@@ -127,68 +122,6 @@ def save_evaluation(quiz_name: str, lead_name: str, answers: str, submission_nam
     return {"submission": submission.name}
 
 
-@frappe.whitelist()
-def get_user_info():
-    if frappe.session.user == "Guest":
-        return None
-
-    user = frappe.db.get_value(
-        "User",
-        frappe.session.user,
-        ["name", "email", "enabled", "user_image",
-         "full_name", "user_type", "username", "bio"],
-        as_dict=1,
-    )
-    user["roles"] = frappe.get_roles(user.name)
-    user.is_instructor = "Course Creator" in user.roles
-    user.is_moderator = "Moderator" in user.roles
-    user.is_evaluator = "Batch Evaluator" in user.roles
-    # marketing team: edits the evaluation templates (quizzes) of Meta lead forms
-    user.is_marketing = bool({"Marketing Manager", "Marketing User"} & set(user.roles))
-    user.is_student = not user.is_instructor and not user.is_moderator and not user.is_evaluator
-    user.is_system_manager = "System Manager" in user.roles
-    return user
-
-
-@frappe.whitelist(allow_guest=True)
-def get_translations():
-    if frappe.session.user != "Guest":
-        language = frappe.db.get_value("User", frappe.session.user, "language")
-    else:
-        language = frappe.db.get_single_value("System Settings", "language")
-    return get_all_translations(language)
-
-
-@frappe.whitelist(allow_guest=True)
-def get_branding():
-    """Get branding details."""
-    fields = ["app_name"]
-    image_fields = ["banner_image", "footer_logo", "favicon", "app_logo"]
-    fields = fields + image_fields
-    settings = frappe._dict()
-
-    for field in fields:
-        value = frappe.get_cached_value("Website Settings", None, field)
-        if field in image_fields and value:
-            file_info = get_file_info(value)
-            settings.update({field: json.loads(json.dumps(file_info))})
-        else:
-            settings.update({field: value})
-
-    return settings
-
-
-@frappe.whitelist()
-def delete_documents(doctype: str, documents: list):
-    frappe.only_for("Moderator")
-    if frappe.get_meta(doctype).module != "Quiz CRM":
-        frappe.throw(_("Deletion not allowed for {0}").format(doctype))
-    for doc in documents:
-        if not isinstance(doc, str) or not doc.strip():
-            frappe.throw(_("Invalid document name"))
-        frappe.delete_doc(doctype, doc)
-
-
 def _build_evaluation_results(quiz_name: str, answers_list: list, calculate_weighted_marks) -> list:
     """Score each answer and return a list of Quiz Result row dicts."""
     from quiz_crm.quiz_crm.doctype.quiz.quiz import open_ended_marks
@@ -266,11 +199,3 @@ def _build_evaluation_results(quiz_name: str, answers_list: list, calculate_weig
             )
 
     return result_rows
-
-
-def get_file_info(file_url):
-    """Get file info for the given file URL."""
-    file_info = frappe.db.get_value(
-        "File", {"file_url": file_url}, ["file_name", "file_size", "file_url"], as_dict=1
-    )
-    return file_info

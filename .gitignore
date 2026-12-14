@@ -4,18 +4,8 @@ __pycache__/
 *$py.class
 *.egg-info/
 
-# Assets built by `bench build`
-quiz_crm/public/dist/
-
-# Frontend
-node_modules/
-package-lock.json
+# Logs
 *.log
-frappe-ui
-# The built frontend is committed, so this only hides new build files: add them with `git add -f`.
-quiz_crm/public/frontend
-quiz_crm/www/quiz_crm.html
-quiz_crm/www/_quiz_crm.html
 
 # Editors and OS
 .DS_Store
