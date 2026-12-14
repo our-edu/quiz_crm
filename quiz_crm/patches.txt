@@ -4,3 +4,4 @@
 [post_model_sync]
 # Patches added in this section will be executed after doctypes are migrated
 quiz_crm.patches.v1_0.move_question_options_to_table
+quiz_crm.patches.v1_0.remove_unused_lms_doctypes
